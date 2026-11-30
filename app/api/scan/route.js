@@ -9,7 +9,8 @@ import { identifyLabel, matchLabel, scanReady, overLimit, logScan, SCAN_PER_DAY 
 import { memberByToken, tokenFrom } from "@/lib/server/members";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+// 2026-11-30 30 → 60 — 판독이 Opus 5.5 로 올라가 Haiku 때보다 오래 걸릴 수 있다. 60 은 어느 플랜에서나 받는 값
+export const maxDuration = 60;
 
 const MAX_BASE64 = 4 * 1024 * 1024; // 1280px JPEG 는 200~500KB — 넉넉히 잡아도 이보다 크면 줄이지 않고 보낸 것
 

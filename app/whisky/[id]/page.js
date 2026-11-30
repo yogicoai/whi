@@ -48,15 +48,11 @@ export default async function WhiskyPage({ params }) {
               <span key={f}>{f}</span>
             ))}
           </div>
+          {/* 데일리샷으로 가는 링크는 걸지 않는다 — 2026-11-30 사용자 "데일리샷에 대한 정보 빼는 거"(보틀 렌즈 와인 · 사케와 같이).
+              별점 · 후기 수는 어디 기준인지 밝혀 두고 보여 준다. */}
           {w.dailyshot?.reviews > 0 && (
             <p className="w-social">
               ★ {w.dailyshot.rating ?? "-"} · 데일리샷 후기 {w.dailyshot.reviews.toLocaleString()}개
-              {w.dailyshot.url && (
-                <>
-                  {" · "}
-                  <a href={w.dailyshot.url} target="_blank" rel="noopener noreferrer" className="link-more">데일리샷에서 보기</a>
-                </>
-              )}
             </p>
           )}
         </section>
